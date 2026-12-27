@@ -1,4 +1,4 @@
-export type LangCode = "en" | "de" | "fr" | "it";
+export type LangCode = "en" | "de" | "fr" | "it" | "es";
 export type Level = "A1" | "A2" | "B1";
 export type Topic = "Mâncare și băutură" | "Călătorii" | "Muncă" | "Cumpărături" | "Viața de zi cu zi";
 export type Skill = "Vocabular" | "Gramatică" | "Propoziții" | "Vorbire";

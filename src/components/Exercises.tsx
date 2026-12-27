@@ -6,7 +6,7 @@ import type { Result } from "../lib/store";
 import { contextLine, isOrderRight, isVerbRight, shuffle } from "../lib/text";
 import { Icon } from "./ui";
 
-const special: Record<string, string[]> = { de: ["ä", "ö", "ü", "ß"], fr: ["é", "è", "ê", "à", "ç"], it: ["à", "è", "é", "ì", "ò", "ù"], en: [] };
+const special: Record<string, string[]> = { de: ["ä", "ö", "ü", "ß"], fr: ["é", "è", "ê", "à", "ç"], it: ["à", "è", "é", "ì", "ò", "ù"], es: ["á", "é", "í", "ó", "ú", "ñ"], en: [] };
 const prompts = { choice: "Alege cuvântul potrivit", verb: "Pune verbul la forma corectă", order: "Construiește propoziția" };
 
 export function ExerciseCard({ lesson, exercise, last, onDone }: { lesson: Lesson; exercise: Exercise; last: boolean; onDone: (result: Result) => void }) {
