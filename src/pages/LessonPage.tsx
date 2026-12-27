@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Buddy, buzz, Confetti } from "../components/Cheer";
 import { Conversation, type SpokenReport } from "../components/Conversation";
 import { ExerciseCard } from "../components/Exercises";
 import { Player } from "../components/Player";
@@ -120,9 +121,9 @@ function WatchPart({ lesson, part, onDone }: { lesson: Lesson; part: number; onD
         <section className="card">
           <h2>{quiz.question}</h2>
           <div className="options">
-            {options.map((option) => <button key={option} type="button" className={`option ${picked === option ? (right ? "right" : "wrong") : ""}`} aria-pressed={picked === option} disabled={right} onClick={() => setPicked(option)}>{option}</button>)}
+            {options.map((option) => <button key={option} type="button" className={`option ${picked === option ? (right ? "right" : "wrong") : ""}`} aria-pressed={picked === option} disabled={right} onClick={() => { setPicked(option); buzz(option === quiz.answer ? [15, 50, 25] : 60); }}>{option}</button>)}
           </div>
-          <p role="status" className="muted">{picked && (right ? "Corect." : "Nu chiar. Reascultă și mai încearcă.")}</p>
+          <div role="status" className="verdict">{picked && <>{right && <Confetti />}<Buddy mood={right ? "happy" : "worried"} /><p>{right ? "Corect." : "Nu chiar. Reascultă și mai încearcă."}</p></>}</div>
         </section>
       )}
       {asking && <button type="button" className="primary" disabled={!right} onClick={onDone}>{part + 1 < lesson.parts.length ? "Partea următoare" : "Mergi la exerciții"}</button>}

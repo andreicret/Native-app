@@ -1,6 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { buzz } from "./components/Cheer";
 import { findLesson } from "./content";
 import { update, useStore } from "./lib/store";
 import { isConfigured } from "./lib/track";
@@ -44,5 +45,9 @@ function App() {
     </>
   );
 }
+
+document.addEventListener("click", (event) => {
+  if ((event.target as Element).closest("button, a")) buzz(8);
+});
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

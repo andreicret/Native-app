@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Lesson, Skill } from "../content/types";
 import { getState, update, type HistoryEntry, type Result } from "../lib/store";
 import { isConfigured, sendFeedback } from "../lib/track";
+import { Buddy, Confetti } from "./Cheer";
 import { Scale, Title } from "./ui";
 
 export function Report({ lesson, entry, results }: { lesson: Lesson; entry: HistoryEntry; results: Result[] }) {
@@ -11,7 +12,7 @@ export function Report({ lesson, entry, results }: { lesson: Lesson; entry: Hist
   return (
     <div className="stack">
       <Title>Ai terminat: {lesson.title.toLowerCase()}</Title>
-      <p className="score"><strong>{entry.score} din {entry.total}</strong> răspunsuri potrivite din prima</p>
+      <div className="score"><Confetti count={30} /><Buddy mood="happy" /><p><strong>{entry.score} din {entry.total}</strong> răspunsuri potrivite din prima</p></div>
       <ul className="chips">
         {(Object.entries(entry.bySkill) as [Skill, [number, number]][]).map(([skill, [ok, total]]) => <li key={skill} className="chip static">{skill} {ok}/{total}</li>)}
       </ul>
@@ -64,7 +65,7 @@ function FeedbackForm({ lesson, entry }: { lesson: Lesson; entry: HistoryEntry }
     setStatus(sent ? "sent" : "local");
   };
 
-  if (status === "sent") return <p className="card opinion" role="status">Mulțumim! Am primit părerea ta.</p>;
+  if (status === "sent") return <p className="card opinion" role="status"><Confetti />Mulțumim! Am primit părerea ta.</p>;
   if (status === "local") return <p className="card opinion" role="status">Mulțumim! Părerea ta este salvată doar pe acest dispozitiv{isConfigured ? ", pentru că nu am putut-o trimite" : ""}. O poți descărca din Profil.</p>;
   return (
     <form className="card stack opinion" onSubmit={(event) => { event.preventDefault(); void submit(); }}>

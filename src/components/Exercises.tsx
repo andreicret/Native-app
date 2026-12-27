@@ -4,6 +4,7 @@ import type { Exercise, Lesson } from "../content/types";
 import { say, voicesFor } from "../lib/speech";
 import type { Result } from "../lib/store";
 import { contextLine, isOrderRight, isVerbRight, shuffle } from "../lib/text";
+import { Buddy, buzz, Confetti } from "./Cheer";
 import { Icon } from "./ui";
 
 const special: Record<string, string[]> = { de: ["ä", "ö", "ü", "ß"], fr: ["é", "è", "ê", "à", "ç"], it: ["à", "è", "é", "ì", "ò", "ù"], es: ["á", "é", "í", "ó", "ú", "ñ"], en: [] };
@@ -32,6 +33,7 @@ export function ExerciseCard({ lesson, exercise, last, onDone }: { lesson: Lesso
     const ok = exercise.type === "choice" ? given === exercise.answer
       : exercise.type === "verb" ? isVerbRight(given, exercise.answers)
       : isOrderRight(picked.map((index) => bank[index]), exercise.answers);
+    buzz(ok ? [15, 50, 25] : 60);
     setResult({ skill: exercise.skill, ok, prompt: exercise.sentence ?? exercise.ro, given, right, note: exercise.explain });
   };
 
@@ -86,8 +88,10 @@ export function ExerciseCard({ lesson, exercise, last, onDone }: { lesson: Lesso
       <div role="status">
         {result && (
           <div className={`feedback ${result.ok ? "right" : "wrong"}`}>
-            <p><strong>{result.ok ? "Corect." : <>Răspunsul potrivit: <span lang={lesson.lang}>{right}</span></>}</strong></p>
-            <p>{exercise.explain}</p>
+            {result.ok && <Confetti />}
+            <Buddy mood={result.ok ? "happy" : "worried"} />
+            <div><p><strong>{result.ok ? "Corect." : <>Răspunsul potrivit: <span lang={lesson.lang}>{right}</span></>}</strong></p>
+            <p>{exercise.explain}</p></div>
           </div>
         )}
       </div>

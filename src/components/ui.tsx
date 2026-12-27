@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { Buddy } from "./Cheer";
 
 const paths = {
   play: "M8 5v14l11-7z", pause: "M7 5h4v14H7zM13 5h4v14h-4z",
@@ -27,10 +28,10 @@ export function Title({ children }: { children: ReactNode }) {
 export function Scale({ legend, low, high, value, onChange }: { legend: string; low: string; high: string; value: number; onChange: (value: number) => void }) {
   return (
     <fieldset className="scale">
-      <legend>{legend}</legend>
+      <legend><span>{legend}</span><Buddy mood={!value ? "curious" : value < 3 ? "worried" : value < 4 ? "calm" : "happy"} /></legend>
       <div>
         {[1, 2, 3, 4, 5].map((step) => (
-          <button key={step} type="button" className="chip" aria-pressed={value === step} onClick={() => onChange(step)}>{step}</button>
+          <button key={step} type="button" className={`chip ${step < value ? "below" : ""}`} aria-pressed={value === step} onClick={() => onChange(step)}>{step}</button>
         ))}
       </div>
       <p className="ends"><span>1 = {low}</span><span>5 = {high}</span></p>
