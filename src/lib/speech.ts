@@ -14,7 +14,7 @@ export const readingTime = (text: string, rate: number) => (1100 + text.length *
  * Rostește o replică și anunță finalul. Fără voce instalată, ține replica pe ecran cât se citește.
  * `at` primește poziția literei la care a ajuns vocea.
  */
-export function say(text: string, lang: string, rate: number, second: boolean, done: () => void, at?: (char: number) => void) {
+export function say(text: string, lang: string, rate: number, who: "a" | "b" | "n", done: () => void, at?: (char: number) => void) {
   let finished = false;
   let ticker: ReturnType<typeof setInterval> | undefined;
   const stop = () => { finished = true; clearTimeout(timer); clearInterval(ticker); };
@@ -35,10 +35,10 @@ export function say(text: string, lang: string, rate: number, second: boolean, d
   if (synth && voices.length) {
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voices[second && voices.length > 1 ? 1 : 0];
+    utterance.voice = voices[{ a: 0, b: 1, n: 2 }[who] % voices.length];
     utterance.lang = utterance.voice.lang;
     utterance.rate = rate;
-    utterance.pitch = second ? 0.85 : 1.1;
+    utterance.pitch = { a: 1.2, b: 0.85, n: 1 }[who];
     utterance.onstart = follow;
     utterance.onboundary = (event) => {
       if (finished || event.name === "sentence") return;

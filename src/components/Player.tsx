@@ -27,7 +27,7 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
     const line = lines[index];
     setSpoken(-1);
     let pause: ReturnType<typeof setTimeout> | undefined;
-    const cancel = say(line.text, speech, slow ? 0.7 : 0.95, line.who === "b", () => {
+    const cancel = say(line.text, speech, slow ? 0.7 : 0.95, line.who, () => {
       pause = setTimeout(() => {
         if (index < lines.length - 1) return setIndex(index + 1);
         setPlaying(false);
@@ -50,8 +50,9 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
     <div className="player">
       <div className="stage">
         <Scene kind={lesson.scene} speaking={playing ? line.who : undefined} line={playing ? line : undefined} />
+        {playing && line.word && <span key={index} className="tag" lang={lesson.lang}>{line.word}</span>}
         {!playing && (
-          <button type="button" className="big-play" onClick={toggle} aria-label={ended ? "Redă din nou dialogul" : "Pornește dialogul"}><Icon name="play" /></button>
+          <button type="button" className="big-play" onClick={toggle} aria-label={ended ? "Redă din nou" : "Pornește"}><Icon name="play" /></button>
         )}
       </div>
       <div className="captions" aria-live="off">
@@ -75,7 +76,7 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
           <option value="none">Fără subtitrări</option>
         </select>
       </div>
-      {!hasVoice && <p className="note">Browserul tău nu are o voce pentru {language(lesson.lang).name.toLowerCase()}, așa că dialogul rulează doar cu subtitrări.</p>}
+      {!hasVoice && <p className="note">Browserul tău nu are o voce pentru {language(lesson.lang).name.toLowerCase()}, așa că lecția rulează doar cu subtitrări.</p>}
     </div>
   );
 }

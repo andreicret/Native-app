@@ -41,7 +41,7 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
     const voiced = voicesFor(speech).length > 0;
     asked.current = voiced ? Infinity : performance.now();
     setTalking(true);
-    cancelVoice.current = say(line, speech, 0.95, true, () => {
+    cancelVoice.current = say(line, speech, 0.95, "b", () => {
       setTalking(false);
       if (voiced) asked.current = performance.now();
     });
@@ -134,7 +134,7 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
         ))}
       </ol>
       <div className="stage companion">
-        <Scene kind={lesson.scene} speaking={talking ? "b" : answering ? "a" : undefined}
+        <Scene kind={lesson.scene} cast speaking={talking ? "b" : answering ? "a" : undefined}
           line={talking ? { who: "b", ro: partnerLine } : answering ? { who: "a" } : undefined} />
       </div>
       {finished ? (

@@ -102,17 +102,35 @@ label > input:not([type="checkbox"]), label > textarea, .filters select { margin
 .ticks button { flex: 1; height: 44px; padding: 0; border: 0; background: none; }
 .ticks span { display: block; height: 6px; border-radius: 3px; background: #d6d6d6; }
 .ticks .past span { background: var(--ink); }
-.figure { transform-box: fill-box; transform-origin: bottom; }
-.talking { animation: sway 1.6s ease-in-out infinite; }
-.listening { animation: nod 2.4s ease-in-out infinite; }
-.mouth { transform-box: fill-box; transform-origin: center; }
-.talking .mouth { animation: speak .3s ease-in-out infinite alternate; }
+.critter { transform-origin: 0 0; animation: breathe 3.4s ease-in-out infinite; }
+.critter.talking { animation: bob .62s ease-in-out infinite alternate; }
+.critter.listening .head { transform-origin: 0 -84px; animation: nod 2.6s ease-in-out infinite; }
+.critter .mouth { opacity: 0; transform-origin: 11px -107px; }
+.owl .mouth { opacity: 1; }
+.talking .mouth { opacity: 1; animation: speak .17s ease-in-out infinite alternate; }
+.talking .smile { opacity: 0; }
 .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
-.barista .eye { animation-delay: 1.7s; }
-.customer-arm { transform-origin: 224px 188px; }
-.barista-arm { transform-origin: 414px 188px; }
-.talking .customer-arm { animation: gesture-a 1.1s ease-in-out infinite alternate; }
-.talking .barista-arm { animation: gesture-b 1.1s ease-in-out infinite alternate; }
+.arm { transform-origin: 24px -74px; }
+.talking .arm { animation: gesture .55s ease-in-out infinite alternate; }
+.tail { transform-origin: -24px -34px; animation: wag 1.6s ease-in-out infinite alternate; }
+.talking .tail { animation-duration: .5s; }
+.ear { transform-origin: -22px -164px; animation: twitch 3.8s infinite; }
+.camera { transition: transform 1.3s cubic-bezier(.45, 0, .2, 1); }
+.shot { transform-origin: 320px 170px; animation: shot 7s ease-out both; }
+.lit { transform-box: fill-box; transform-origin: bottom; animation: lit .5s .9s ease-in-out 2 alternate; }
+.peek { animation: peek .7s .5s cubic-bezier(.2, 1.4, .5, 1) both; }
+.leaf { transform-origin: 0 0; animation: leaf 2.4s ease-in-out infinite alternate; }
+.leafy, .flame { transform-box: fill-box; transform-origin: bottom; animation: leafy 2.6s ease-in-out infinite alternate; }
+.flame { animation: flame .3s ease-in-out infinite alternate; }
+.bounce { transform-box: fill-box; transform-origin: bottom; animation: bounce .8s ease-in-out infinite alternate; }
+.bounce.late { animation-delay: -.4s; }
+.drum { transform-origin: 320px 134px; animation: spin 5s linear infinite; }
+.crank { transform-origin: 320px 100px; animation: crank .5s ease-in-out infinite alternate; }
+.rain { animation: rain .5s linear infinite; }
+.cloud { animation: drift 9s ease-in-out infinite alternate; }
+.plane { animation: drift 5s ease-in-out infinite alternate; }
+.belt { animation: belt 6s linear infinite; }
+.tag { position: absolute; top: 12px; left: 50%; translate: -50%; max-width: 90%; padding: 4px 14px; border-radius: 20px; background: #fff; font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / .2); animation: pop .3s .5s both; }
 .bubble { transform-box: fill-box; transform-origin: bottom; animation: pop .28s cubic-bezier(.2, 1.4, .5, 1) both; }
 .glyph { transform-box: fill-box; transform-origin: center; animation: pop .35s cubic-bezier(.2, 1.4, .5, 1) both; }
 .dot { animation: dot .9s ease-in-out infinite; }
@@ -124,18 +142,32 @@ label > input:not([type="checkbox"]), label > textarea, .filters select { margin
 .karaoke .now { background: #dedede; box-shadow: 0 0 0 2px #dedede; }
 .companion { width: 100%; max-width: 440px; justify-self: center; }
 .listening-mic { animation: pulse 1.2s ease-out infinite; }
-@keyframes nod { 0%, 60%, 100% { transform: rotate(0); } 70%, 90% { transform: rotate(-1.2deg) translateY(1px); } 80% { transform: rotate(.6deg); } }
+@keyframes nod { 0%, 55%, 100% { transform: rotate(0); } 65%, 85% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-@keyframes gesture-a { from { transform: rotate(2deg); } to { transform: rotate(-22deg); } }
-@keyframes gesture-b { from { transform: rotate(-2deg); } to { transform: rotate(20deg); } }
+@keyframes gesture { from { transform: rotate(6deg); } to { transform: rotate(-48deg); } }
+@keyframes breathe { 50% { transform: scale(1.012, .985); } }
+@keyframes bob { from { transform: scale(1.02, .98) rotate(-1deg); } to { transform: scale(.985, 1.02) rotate(1.5deg); } }
+@keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes twitch { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-9deg); } 96% { transform: rotate(4deg); } }
+@keyframes shot { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+@keyframes lit { to { transform: scale(1.06) rotate(-1deg); } }
+@keyframes peek { from { opacity: 0; transform: translate(60px, 20px); } to { opacity: 1; transform: none; } }
+@keyframes leaf { from { rotate: -3deg; } to { rotate: 5deg; } }
+@keyframes leafy { from { transform: skewX(-2deg); } to { transform: skewX(3deg); } }
+@keyframes flame { from { transform: scale(1, .85); } to { transform: scale(.95, 1.08); } }
+@keyframes bounce { from { transform: scale(1.04, .96); } to { transform: translateY(-6px) scale(.98, 1.03); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes crank { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@keyframes rain { from { transform: translate(3px, -8px); } to { transform: translate(-3px, 8px); } }
+@keyframes drift { to { transform: translateX(26px); } }
+@keyframes belt { from { transform: translateX(-150px); } to { transform: translateX(150px); } }
 @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
 @keyframes dot { 50% { transform: translateY(-6px); } }
-@keyframes from-b { 0% { opacity: 0; transform: translate(372px, 180px); } 20% { opacity: 1; } 100% { opacity: 1; transform: translate(276px, 184px); } }
-@keyframes from-a { 0% { opacity: 0; transform: translate(276px, 184px); } 20% { opacity: 1; } 100% { opacity: 1; transform: translate(372px, 180px); } }
+@keyframes from-b { 0% { opacity: 0; transform: translate(382px, 226px); } 20% { opacity: 1; } 100% { opacity: 1; transform: translate(264px, 236px); } }
+@keyframes from-a { 0% { opacity: 0; transform: translate(264px, 236px); } 20% { opacity: 1; } 100% { opacity: 1; transform: translate(382px, 226px); } }
 @keyframes pulse { from { box-shadow: 0 0 0 0 rgb(0 0 0 / .35); } to { box-shadow: 0 0 0 12px rgb(0 0 0 / 0); } }
 .steam { animation: steam 2s ease-in-out infinite; }
-@keyframes sway { 50% { transform: rotate(1.2deg); } }
-@keyframes speak { from { transform: scaleY(.6); } to { transform: scaleY(2); } }
+@keyframes speak { from { transform: scaleY(.35); } to { transform: scaleY(1.05); } }
 @keyframes steam { 0%, 100% { opacity: .3; } 50% { opacity: .9; } }
 
 .sentence { margin: 14px 0 8px; font-size: 22px; line-height: 1.6; font-weight: 500; }

@@ -3,8 +3,17 @@ export type Level = "A1" | "A2" | "B1";
 export type Topic = "Mâncare și băutură" | "Călătorii" | "Muncă" | "Cumpărături" | "Viața de zi cu zi";
 export type Skill = "Vocabular" | "Gramatică" | "Propoziții" | "Vorbire";
 
-/** a = cursantul (rolul pe care îl vei juca), b = interlocutorul */
-export interface Line { who: "a" | "b"; text: string; ro: string }
+export type Format = "Dialog" | "Documentar" | "Povestire" | "Situație reală";
+
+/** a = cursantul (rolul pe care îl vei juca), b = interlocutorul, n = naratorul */
+export interface Line {
+  who: "a" | "b" | "n";
+  text: string;
+  ro: string;
+  /** În povești: obiectul sau cadrul pe care se oprește imaginea și cuvântul scris peste el. */
+  at?: string;
+  word?: string;
+}
 
 export interface Quiz { question: string; options: string[]; answer: string }
 
@@ -41,7 +50,9 @@ export interface Lesson {
   topic: Topic;
   title: string;
   summary: string;
-  scene: "cafe" | "street" | "office" | "hotel" | "shop" | "station";
+  scene: "cafe" | "street" | "office" | "hotel" | "shop" | "station" | "airport" | "room" | "coffee";
+  /** Lipsește la dialoguri. */
+  format?: Format;
   canDo: string;
   parts: Part[];
   exercises: Exercise[];

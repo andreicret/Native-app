@@ -80,7 +80,7 @@ export function ExerciseCard({ lesson, exercise, last, onDone }: { lesson: Lesso
       </section>
 
       {!result && voicesFor(speech).length > 0 && (
-        <button type="button" className="text" onClick={() => say(line.text, speech, 0.85, line.who === "b", () => {})}><Icon name="sound" /> Ascultă replica din dialog</button>
+        <button type="button" className="text" onClick={() => say(line.text, speech, 0.85, line.who, () => {})}><Icon name="sound" /> Ascultă din nou propoziția</button>
       )}
 
       <div role="status">

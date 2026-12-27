@@ -2,7 +2,7 @@
 export type Prop =
   | "coffee" | "milk" | "croissant" | "bread" | "money" | "card" | "receipt" | "bag" | "cup" | "train" | "left" | "straight" | "walk" | "bus"
   | "museum" | "clock" | "passport" | "key" | "bed" | "wifi" | "jacket" | "size" | "pin" | "laptop" | "calendar" | "alert" | "music" | "book"
-  | "wave" | "question" | "heart" | "team" | "check" | "repeat" | "ticket";
+  | "wave" | "question" | "heart" | "team" | "check" | "repeat" | "ticket" | "suitcase" | "plane" | "phone" | "window";
 
 const rules: [RegExp, Prop][] = [
   [/lapte de ovăz|cu lapte/, "milk"],
@@ -16,6 +16,10 @@ const rules: [RegExp, Prop][] = [
   [/cât costă|\blire\b|\beuro\b/, "money"],
   [/la pachet/, "bag"],
   [/pentru aici|la masă|ce mărime doriți|unul mare/, "cup"],
+  [/valiz/, "suitcase"],
+  [/zbor/, "plane"],
+  [/telefon|vă sunăm/, "phone"],
+  [/fereastr/, "window"],
   [/bilet|dus-întors|doar dus/, "ticket"],
   [/trenul|linia|linie|\bgar[aă](?!\p{L})/u, "train"],
   [/drept înainte/, "straight"],
@@ -25,7 +29,7 @@ const rules: [RegExp, Prop][] = [
   [/pe jos|departe/, "walk"],
   [/repet|mai rar/, "repeat"],
   [/wi-fi|parola/, "wifi"],
-  [/camer[aă]|nopți|rezerv/, "bed"],
+  [/camer[aă]|\bpat(ul)?\b|nopți|rezerv/, "bed"],
   [/jachet|proba|cabina/, "jacket"],
   [/mărime|prea mic/, "size"],
   [/ce oră|de la șapte|la opt|când doriți/, "clock"],
@@ -55,4 +59,11 @@ export function propsFor(ro: string): Prop[] {
 export function handedOver(ro: string): Prop | undefined {
   const object = ro.match(/poftiți ([^.,]+)/i)?.[0];
   return object ? propsFor(object)[0] : undefined;
+}
+
+export type Mood = "happy" | "worried" | "curious" | "calm";
+export function moodOf(ro: string): Mood {
+  if (/pare rău|nu îmi găsesc|scuz|bloc|prea mic|provocare/i.test(ro)) return "worried";
+  if (/mulțum|îmi pare bine|îmi place|perfect|grozav|poftiți|plăcere|frumos|bun venit|am găsit/i.test(ro)) return "happy";
+  return ro.includes("?") ? "curious" : "calm";
 }

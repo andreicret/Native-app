@@ -6,7 +6,7 @@ import { Report } from "../components/Report";
 import { Scene } from "../components/Scene";
 import { Bar, Icon, Scale, Title } from "../components/ui";
 import { language } from "../content";
-import type { Lesson } from "../content/types";
+import type { Format, Lesson } from "../content/types";
 import { dayKey, getState, summarize, update, useStore, type HistoryEntry, type Result, type Session } from "../lib/store";
 import { track } from "../lib/track";
 
@@ -82,6 +82,8 @@ export function LessonPage({ lesson }: { lesson: Lesson }) {
   );
 }
 
+const segments: Record<Format, string> = { Dialog: "dialoguri scurte", Documentar: "episoade scurte", Povestire: "fragmente spuse de un narator", "Situație reală": "scene scurte" };
+
 function Intro({ lesson }: { lesson: Lesson }) {
   const [before, setBefore] = useState(0);
   const start = (mode: Session["mode"]) => {
@@ -92,7 +94,7 @@ function Intro({ lesson }: { lesson: Lesson }) {
     <div className="stack">
       <div className="stage"><Scene kind={lesson.scene} /></div>
       <p className="lead">{lesson.summary}</p>
-      <p className="muted">{language(lesson.lang).name}, nivel {lesson.level}. {lesson.parts.length} dialoguri scurte, {lesson.exercises.length} exerciții și o conversație.</p>
+      <p className="muted">{language(lesson.lang).name}, nivel {lesson.level}. {lesson.parts.length} {segments[lesson.format ?? "Dialog"]}, {lesson.exercises.length} exerciții și o conversație.</p>
       <section className="card">
         <Scale legend={`Cât de ușor ți-ar fi acum ${lesson.canDo}?`} low="m-aș bloca" high="m-aș descurca" value={before} onChange={setBefore} />
       </section>
@@ -120,7 +122,7 @@ function WatchPart({ lesson, part, onDone }: { lesson: Lesson; part: number; onD
           <div className="options">
             {options.map((option) => <button key={option} type="button" className={`option ${picked === option ? (right ? "right" : "wrong") : ""}`} aria-pressed={picked === option} disabled={right} onClick={() => setPicked(option)}>{option}</button>)}
           </div>
-          <p role="status" className="muted">{picked && (right ? "Corect." : "Nu chiar. Reascultă dialogul și mai încearcă.")}</p>
+          <p role="status" className="muted">{picked && (right ? "Corect." : "Nu chiar. Reascultă și mai încearcă.")}</p>
         </section>
       )}
       {asking && <button type="button" className="primary" disabled={!right} onClick={onDone}>{part + 1 < lesson.parts.length ? "Partea următoare" : "Mergi la exerciții"}</button>}

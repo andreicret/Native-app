@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Scene } from "../components/Scene";
 import { Bar, Title } from "../components/ui";
 import { findLesson, language, languages, lessons, levels } from "../content";
-import type { LangCode, Lesson, Level, Topic } from "../content/types";
+import type { Format, LangCode, Lesson, Level, Topic } from "../content/types";
 import { DAILY_GOAL_MIN, dayKey, getState, reset, streak, update, useStore } from "../lib/store";
 import { isConfigured, track } from "../lib/track";
 
@@ -17,7 +17,7 @@ export function Onboarding() {
     <main className="onboarding stack">
       <img src="./native-logo.png" alt="Native" width="150" />
       <Title>Ce limbă vrei să vorbești?</Title>
-      <p className="lead">Privești o conversație scurtă, exersezi, apoi o porți chiar tu.</p>
+      <p className="lead">Privești o scenă scurtă, exersezi, apoi o porți conversația chiar tu.</p>
       <div className="chips" role="group" aria-label="Limba">
         {languages.map((item) => <button key={item.code} type="button" className="chip" aria-pressed={lang === item.code} onClick={() => setLang(item.code)}>{item.name}</button>)}
       </div>
@@ -46,7 +46,7 @@ function LessonRow({ lesson, action }: { lesson: Lesson; action?: string }) {
       <div>
         <h3>{lesson.title}</h3>
         <p>{lesson.summary}</p>
-        <p className="muted">{lesson.level}, {lesson.topic.toLowerCase()}, {lesson.exercises.length} exerciții și o conversație{best.length > 0 && `, ultima dată ${best[0].score}/${best[0].total}`}</p>
+        <p className="muted">{lesson.format ?? "Dialog"}, {lesson.level}, {lesson.topic.toLowerCase()}, {lesson.exercises.length} exerciții și o conversație{best.length > 0 && `, ultima dată ${best[0].score}/${best[0].total}`}</p>
         {action && <span className="cta">{action}</span>}
       </div>
     </a>
@@ -63,6 +63,8 @@ export function Home() {
   const finished = (lesson: Lesson) => state.history.some((entry) => entry.lessonId === lesson.id);
   const distance = (lesson: Lesson) => Math.abs(order.indexOf(lesson.level) - order.indexOf(state.level!));
   const suggested = own.filter((lesson) => lesson !== open).sort((a, b) => Number(finished(a)) - Number(finished(b)) || distance(a) - distance(b));
+  // Primele recomandări au formate diferite, ca să se vadă că lecțiile nu sunt doar dialoguri.
+  const varied = suggested.filter((lesson, index) => suggested.findIndex((other) => other.format === lesson.format) === index);
   const recent = state.history.filter((entry) => findLesson(entry.lessonId)?.lang === lang).slice(0, 3);
   const doneCount = own.filter(finished).length;
   return (
@@ -70,8 +72,8 @@ export function Home() {
       <div className="stack">
         <Title>{state.name ? `Bună, ${state.name}!` : "Bună!"}</Title>
         {open && <section><h2>Continuă lecția</h2><LessonRow lesson={open} action="Continuă" /></section>}
-        <section><h2>{open || doneCount ? "Lecții pentru tine" : "Începe cu o conversație"}</h2>
-          {suggested.slice(0, 2).map((lesson) => <LessonRow key={lesson.id} lesson={lesson} />)}
+        <section><h2>{open || doneCount ? "Lecții pentru tine" : "Începe cu una dintre ele"}</h2>
+          {varied.slice(0, 3).map((lesson) => <LessonRow key={lesson.id} lesson={lesson} />)}
           <a className="text" href="#/lectii">Vezi toate lecțiile</a>
         </section>
       </div>
@@ -102,18 +104,20 @@ export function Lessons() {
   const { lang } = useStore();
   const [level, setLevel] = useState<Level | "">("");
   const [topic, setTopic] = useState<Topic | "">("");
+  const [format, setFormat] = useState<Format | "">("");
   const own = lessons.filter((lesson) => lesson.lang === lang);
-  const shown = own.filter((lesson) => (!level || lesson.level === level) && (!topic || lesson.topic === topic));
+  const shown = own.filter((lesson) => (!level || lesson.level === level) && (!topic || lesson.topic === topic) && (!format || (lesson.format ?? "Dialog") === format));
   return (
     <div className="stack">
       <Title>Lecții</Title>
       <div className="filters">
         <LanguageSelect />
+        <label>Format<select value={format} onChange={(event) => setFormat(event.target.value as Format)}><option value="">Toate</option>{(["Dialog", "Documentar", "Povestire", "Situație reală"] as const).map((item) => <option key={item}>{item}</option>)}</select></label>
         <label>Nivel<select value={level} onChange={(event) => setLevel(event.target.value as Level)}><option value="">Toate</option>{levels.map((item) => <option key={item.code}>{item.code}</option>)}</select></label>
         <label>Temă<select value={topic} onChange={(event) => setTopic(event.target.value as Topic)}><option value="">Toate</option>{[...new Set(lessons.map((lesson) => lesson.topic))].map((item) => <option key={item}>{item}</option>)}</select></label>
       </div>
       <div className="grid">{shown.map((lesson) => <LessonRow key={lesson.id} lesson={lesson} />)}</div>
-      {shown.length === 0 && <div className="card"><p>Nu avem încă o lecție pentru această combinație.</p><button type="button" className="text" onClick={() => { setLevel(""); setTopic(""); }}>Arată toate lecțiile</button></div>}
+      {shown.length === 0 && <div className="card"><p>Nu avem încă o lecție pentru această combinație.</p><button type="button" className="text" onClick={() => { setLevel(""); setTopic(""); setFormat(""); }}>Arată toate lecțiile</button></div>}
     </div>
   );
 }

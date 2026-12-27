@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { lessons } from "../content";
-import { handedOver, propsFor } from "./props";
+import { places } from "../components/Story";
+import { handedOver, moodOf, propsFor } from "./props";
 import { dayKey, empty, parse, streak, summarize } from "./store";
 import { contextLine, findSlips, fold, isOrderRight, isVerbRight, missingNeeds } from "./text";
 
@@ -16,6 +17,13 @@ describe.each(lessons)("conținut: $id", (lesson) => {
       if (exercise.type === "verb") expect(isVerbRight(exercise.answers[0], exercise.answers)).toBe(true);
       if (exercise.type === "order") expect(isOrderRight(exercise.tokens, exercise.answers)).toBe(true);
     }
+  });
+  it("are text și imagine pentru fiecare replică", () => {
+    for (const line of lesson.parts.flatMap((part) => part.lines)) {
+      expect(line.text).toBeTruthy();
+      if (lesson.scene === "room" || lesson.scene === "coffee") { expect(places).toContain(line.at); expect(line.word).toBeTruthy(); }
+    }
+    for (const need of lesson.speaking.turns.flatMap((turn) => turn.needs)) expect(need.any.length).toBeGreaterThan(0);
   });
   it("are răspunsul corect printre variantele fiecărei întrebări", () => {
     for (const { quiz } of lesson.parts) expect(quiz.options).toContain(quiz.answer);
@@ -73,5 +81,6 @@ describe("balonul din scenă", () => {
     expect(propsFor("Lucrez într-o cafenea.")).not.toContain("coffee");
     expect(handedOver("Camera este la etajul trei. Poftiți cheia.")).toBe("key");
     expect(handedOver("Sigur, poftiți.")).toBeUndefined();
+    expect(moodOf("Îmi pare rău. Cum arată?")).toBe("worried");
   });
 });

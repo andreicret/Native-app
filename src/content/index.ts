@@ -3,6 +3,11 @@ import { en } from "./en";
 import { es } from "./es";
 import { fr } from "./fr";
 import { it } from "./it";
+import { deStories } from "./stories/de";
+import { enStories } from "./stories/en";
+import { esStories } from "./stories/es";
+import { frStories } from "./stories/fr";
+import { itStories } from "./stories/it";
 import type { LangCode, Lesson, Level } from "./types";
 
 export const languages: { code: LangCode; name: string; speech: string }[] = [
@@ -20,5 +25,5 @@ export const levels: { code: Level; canDo: string }[] = [
   { code: "B1", canDo: "Înțeleg cam tot, dar mă blochez când trebuie să vorbesc." },
 ];
 
-export const lessons: Lesson[] = [...en, ...de, ...fr, ...it, ...es];
+export const lessons: Lesson[] = [...en, ...enStories, ...de, ...deStories, ...fr, ...frStories, ...it, ...itStories, ...es, ...esStories];
 export const findLesson = (id: string) => lessons.find((lesson) => lesson.id === id);
