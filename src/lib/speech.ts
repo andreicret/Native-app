@@ -10,14 +10,28 @@ export function onVoices(listener: () => void) {
 
 export const readingTime = (text: string, rate: number) => (1100 + text.length * 65) / rate;
 
-/** Rostește o replică și anunță finalul. Fără voce instalată, ține replica pe ecran cât se citește. */
-export function say(text: string, lang: string, rate: number, second: boolean, done: () => void) {
+/**
+ * Rostește o replică și anunță finalul. Fără voce instalată, ține replica pe ecran cât se citește.
+ * `at` primește poziția literei la care a ajuns vocea.
+ */
+export function say(text: string, lang: string, rate: number, second: boolean, done: () => void, at?: (char: number) => void) {
   let finished = false;
-  const finish = () => { if (!finished) { finished = true; clearTimeout(timer); done(); } };
+  let ticker: ReturnType<typeof setInterval> | undefined;
+  const stop = () => { finished = true; clearTimeout(timer); clearInterval(ticker); };
+  const finish = () => { if (!finished) { stop(); done(); } };
   const voices = voicesFor(lang);
   const estimate = readingTime(text, rate);
   // Unele browsere nu emit mereu „end”, așa că dialogul are o limită de siguranță.
   const timer = setTimeout(finish, voices.length ? estimate * 2.5 + 2000 : estimate);
+
+  // Pe multe telefoane vocea nu raportează cuvintele, așa că poziția se estimează până la primul semnal real.
+  const follow = () => {
+    if (!at || ticker || finished) return;
+    const start = performance.now();
+    at(0);
+    ticker = setInterval(() => at(Math.min(text.length - 1, ((performance.now() - start) * rate) / 68)), 80);
+  };
+
   if (synth && voices.length) {
     synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -25,11 +39,19 @@ export function say(text: string, lang: string, rate: number, second: boolean, d
     utterance.lang = utterance.voice.lang;
     utterance.rate = rate;
     utterance.pitch = second ? 0.85 : 1.1;
+    utterance.onstart = follow;
+    utterance.onboundary = (event) => {
+      if (finished || event.name === "sentence") return;
+      // Un interval deja oprit rămâne în `ticker` și împiedică repornirea estimării.
+      clearInterval(ticker);
+      ticker ??= 0 as unknown as typeof ticker;
+      at?.(event.charIndex);
+    };
     utterance.onend = finish;
     utterance.onerror = () => { if (!finished) { clearTimeout(timer); setTimeout(finish, estimate); } };
     synth.speak(utterance);
-  }
-  return () => { finished = true; clearTimeout(timer); synth?.cancel(); };
+  } else follow();
+  return () => { stop(); synth?.cancel(); };
 }
 
 interface Recognition extends EventTarget {

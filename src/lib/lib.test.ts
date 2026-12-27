@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lessons } from "../content";
+import { handedOver, propsFor } from "./props";
 import { dayKey, empty, parse, streak, summarize } from "./store";
 import { contextLine, findSlips, fold, isOrderRight, isVerbRight, missingNeeds } from "./text";
 
@@ -62,5 +63,15 @@ describe("progres", () => {
   it("calculează scorul pe abilități", () => {
     const base = { prompt: "", given: "", right: "", note: "" };
     expect(summarize([{ ...base, skill: "Vorbire", ok: true }, { ...base, skill: "Vorbire", ok: false }])).toEqual({ bySkill: { Vorbire: [1, 2] }, score: 1, total: 2 });
+  });
+});
+
+describe("balonul din scenă", () => {
+  it("arată obiectele din replică", () => {
+    expect(propsFor("Aș dori un cappuccino cu lapte de ovăz, vă rog.")).toEqual(["coffee", "milk"]);
+    expect(propsFor("Desigur. Poftiți bonul.")).toEqual(["receipt"]);
+    expect(propsFor("Lucrez într-o cafenea.")).not.toContain("coffee");
+    expect(handedOver("Camera este la etajul trei. Poftiți cheia.")).toBe("key");
+    expect(handedOver("Sigur, poftiți.")).toBeUndefined();
   });
 });

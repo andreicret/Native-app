@@ -16,6 +16,7 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
   const [captions, setCaptions] = useState<Captions>("both");
   const [slow, setSlow] = useState(false);
   const [hasVoice, setHasVoice] = useState(() => voicesFor(speech).length > 0);
+  const [spoken, setSpoken] = useState(-1);
   const finished = useRef(onFinished);
   finished.current = onFinished;
 
@@ -24,6 +25,7 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
   useEffect(() => {
     if (!playing) return;
     const line = lines[index];
+    setSpoken(-1);
     let pause: ReturnType<typeof setTimeout> | undefined;
     const cancel = say(line.text, speech, slow ? 0.7 : 0.95, line.who === "b", () => {
       pause = setTimeout(() => {
@@ -32,7 +34,8 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
         setEnded(true);
         finished.current();
       }, 350);
-    });
+      setSpoken(line.text.length);
+    }, setSpoken);
     return () => { cancel(); clearTimeout(pause); };
   }, [playing, index, slow, lines, speech]);
 
@@ -46,13 +49,13 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
   return (
     <div className="player">
       <div className="stage">
-        <Scene kind={lesson.scene} speaking={playing ? line.who : undefined} />
+        <Scene kind={lesson.scene} speaking={playing ? line.who : undefined} line={playing ? line : undefined} />
         {!playing && (
           <button type="button" className="big-play" onClick={toggle} aria-label={ended ? "Redă din nou dialogul" : "Pornește dialogul"}><Icon name="play" /></button>
         )}
       </div>
       <div className="captions" aria-live="off">
-        {captions !== "none" && <p lang={lesson.lang}><strong>{line.text}</strong></p>}
+        {captions !== "none" && <Karaoke text={line.text} lang={lesson.lang} at={playing ? spoken : line.text.length} />}
         {captions === "both" && <p>{line.ro}</p>}
         {captions === "none" && <p>Subtitrările sunt oprite.</p>}
       </div>
@@ -74,5 +77,20 @@ export function Player({ lesson, part, onFinished }: { lesson: Lesson; part: num
       </div>
       {!hasVoice && <p className="note">Browserul tău nu are o voce pentru {language(lesson.lang).name.toLowerCase()}, așa că dialogul rulează doar cu subtitrări.</p>}
     </div>
+  );
+}
+
+/** Cuvintele deja rostite sunt negre, cel curent este marcat, restul așteaptă în gri. */
+function Karaoke({ text, lang, at }: { text: string; lang: string; at: number }) {
+  let offset = 0;
+  return (
+    <p lang={lang} className="karaoke">
+      {text.split(/(\s+)/).map((part, index) => {
+        const start = offset;
+        offset += part.length;
+        if (!part.trim()) return part;
+        return <span key={index} className={at < start ? "ahead" : at < offset ? "now" : ""}>{part}</span>;
+      })}
+    </p>
   );
 }

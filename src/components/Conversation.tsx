@@ -4,6 +4,7 @@ import type { Lesson } from "../content/types";
 import { canDictate, dictate, say, voicesFor } from "../lib/speech";
 import { update, useStore, type Result } from "../lib/store";
 import { findSlips, missingNeeds } from "../lib/text";
+import { Scene } from "./Scene";
 import { Icon } from "./ui";
 
 interface Message { from: "partner" | "me" | "coach"; text: string; ro?: string }
@@ -23,6 +24,7 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
   const [first, setFirst] = useState("");
   const [translated, setTranslated] = useState(false);
   const [listening, setListening] = useState(false);
+  const [talking, setTalking] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<SpokenReport>({ results: [], helps: 0, startDelay: 0 });
   const asked = useRef(performance.now());
@@ -36,9 +38,13 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
   // Timpul până la primul cuvânt arată ezitarea; se numără după ce partenerul termină.
   const speak = (line: string) => {
     cancelVoice.current?.();
-    asked.current = Infinity;
-    if (!voicesFor(speech).length) { asked.current = performance.now(); return; }
-    cancelVoice.current = say(line, speech, 0.95, true, () => { asked.current = performance.now(); });
+    const voiced = voicesFor(speech).length > 0;
+    asked.current = voiced ? Infinity : performance.now();
+    setTalking(true);
+    cancelVoice.current = say(line, speech, 0.95, true, () => {
+      setTalking(false);
+      if (voiced) asked.current = performance.now();
+    });
   };
   useEffect(() => {
     speak(speaking.turns[0].says);
@@ -55,6 +61,7 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
   const toggleMic = () => {
     if (listening) return recognition.current?.stop();
     cancelVoice.current?.();
+    setTalking(false);
     began();
     setError("");
     setListening(true);
@@ -103,6 +110,9 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
     speak(next?.says ?? speaking.closing);
   };
 
+  const answering = listening || (!talking && text !== "");
+  const partnerLine = finished ? speaking.closingRo : current.ro;
+
   return (
     <div className="conversation">
       <div className="card task">
@@ -123,6 +133,10 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
           </li>
         ))}
       </ol>
+      <div className="stage companion">
+        <Scene kind={lesson.scene} speaking={talking ? "b" : answering ? "a" : undefined}
+          line={talking ? { who: "b", ro: partnerLine } : answering ? { who: "a" } : undefined} />
+      </div>
       {finished ? (
         <button type="button" className="primary" onClick={() => onDone(report)}>Vezi raportul</button>
       ) : (
@@ -139,7 +153,7 @@ export function Conversation({ lesson, onDone }: { lesson: Lesson; onDone: (repo
             <input id="reply" lang={lang} autoComplete="off" autoCorrect="off" spellCheck={false} value={text}
               placeholder={listening ? "Te ascult…" : `Răspunde în ${language(lang).name.toLowerCase()}`}
               onChange={(event) => { began(); setText(event.target.value); }} />
-            {canDictate && <button type="button" className={`icon ${listening ? "on" : ""}`} onClick={toggleMic} aria-label={listening ? "Oprește dictarea" : "Vorbește"}><Icon name={listening ? "stop" : "mic"} /></button>}
+            {canDictate && <button type="button" className={`icon ${listening ? "on listening-mic" : ""}`} onClick={toggleMic} aria-label={listening ? "Oprește dictarea" : "Vorbește"}><Icon name={listening ? "stop" : "mic"} /></button>}
             <button type="submit" className="icon on" disabled={!text.trim()} aria-label="Trimite răspunsul"><Icon name="send" /></button>
           </form>
           <p className="error" role="alert">{error}</p>
