@@ -1,0 +1,20 @@
+import { de } from "./de";
+import { en } from "./en";
+import { fr } from "./fr";
+import type { LangCode, Lesson, Level } from "./types";
+
+export const languages: { code: LangCode; name: string; speech: string }[] = [
+  { code: "en", name: "Engleză", speech: "en-GB" },
+  { code: "de", name: "Germană", speech: "de-DE" },
+  { code: "fr", name: "Franceză", speech: "fr-FR" },
+];
+export const language = (code: LangCode) => languages.find((item) => item.code === code)!;
+
+export const levels: { code: Level; canDo: string }[] = [
+  { code: "A1", canDo: "Știu câteva expresii și cuvinte de bază." },
+  { code: "A2", canDo: "Mă descurc cu propoziții scurte, în situații simple." },
+  { code: "B1", canDo: "Înțeleg cam tot, dar mă blochez când trebuie să vorbesc." },
+];
+
+export const lessons: Lesson[] = [...en, ...de, ...fr];
+export const findLesson = (id: string) => lessons.find((lesson) => lesson.id === id);
