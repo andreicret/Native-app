@@ -26,7 +26,7 @@ async function post(event: string, properties: Record<string, unknown>) {
       signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
         api_key: token, event, distinct_id: visitorId(), timestamp: new Date().toISOString(),
-        properties: { app: "native-app", $process_person_profile: false, ...properties },
+        properties: { app: "native-app", $process_person_profile: false, $geoip_disable: true, ...properties },
       }),
     });
     return response.ok;

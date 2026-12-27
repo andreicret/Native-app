@@ -26,7 +26,7 @@ pnpm dev
 
 ## Date
 
-Nu există conturi sau server. Progresul rămâne în browser. PostHog este opțional, prin variabilele de repo `VITE_POSTHOG_PROJECT_TOKEN` și `VITE_POSTHOG_HOST`:
+Nu există conturi sau server. Progresul rămâne în browser. Versiunea publicată trimite date în proiectul PostHog al landing page-ului, configurat în `.env.production`; `pnpm dev` nu trimite nimic. Evenimentele aplicației au `app = native-app`:
 
 - evenimentele de utilizare pleacă doar cu acordul persoanei;
 - formularul de păreri se trimite doar la apăsarea butonului;
