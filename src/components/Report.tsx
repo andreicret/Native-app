@@ -17,6 +17,7 @@ export function Report({ lesson, entry, results }: { lesson: Lesson; entry: Hist
       <ul className="chips">
         {(Object.entries(entry.bySkill) as [Skill, [number, number]][]).map(([skill, [ok, total]]) => <li key={skill} className="chip static">{skill} {ok}/{total}</li>)}
       </ul>
+      <FeedbackForm lesson={lesson} entry={entry} />
       <section className="card">
         <h2>Cum ai vorbit</h2>
         <p>Ai început să răspunzi după {entry.startDelay.toLocaleString("ro", { maximumFractionDigits: 1 })} s, în medie, și ai cerut indicii la {entry.helps} din {spoken.length} replici.</p>
@@ -41,7 +42,6 @@ export function Report({ lesson, entry, results }: { lesson: Lesson; entry: Hist
         <h2>Expresii din lecție</h2>
         <dl className="words">{lesson.words.map((item) => <div key={item.word}><dt lang={lesson.lang}>{item.word}</dt><dd>{item.ro}</dd></div>)}</dl>
       </section>
-      <FeedbackForm lesson={lesson} entry={entry} />
       <div className="actions">
         <a className="primary" href="#/lectii">Alege altă lecție</a>
         <a className="secondary" href="#/">Înapoi acasă</a>
@@ -55,30 +55,37 @@ function FeedbackForm({ lesson, entry }: { lesson: Lesson; entry: HistoryEntry }
   const [pay, setPay] = useState("");
   const [comment, setComment] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "local">("idle");
+  // Întrebarea despre preț se pune o singură dată, nu după fiecare lecție.
+  const [askPay] = useState(() => !getState().feedback.some((item) => item.pay));
+  const message = comment.trim();
 
   const submit = async () => {
     setStatus("sending");
-    const answer = { useful, pay, comment: comment.trim() };
-    const sent = await sendFeedback({ ...answer, lesson_id: lesson.id, confidence_before: entry.before, confidence_after: entry.after });
-    update({ feedback: [...getState().feedback, { at: new Date().toISOString(), lessonId: lesson.id, ...answer, sent }] });
+    const sent = await sendFeedback({
+      useful: useful || undefined, pay: pay || undefined, comment: message || undefined,
+      lesson_id: lesson.id, confidence_before: entry.before, confidence_after: entry.after,
+    });
+    update({ feedback: [...getState().feedback, { at: new Date().toISOString(), lessonId: lesson.id, useful, pay, comment: message, sent }] });
     setStatus(sent ? "sent" : "local");
   };
 
-  if (status === "sent") return <p className="card" role="status">Mulțumim! Am primit răspunsul tău.</p>;
-  if (status === "local") return <p className="card" role="status">Mulțumim! Răspunsul este salvat doar pe acest dispozitiv{isConfigured ? ", pentru că nu l-am putut trimite" : ""}. Îl poți descărca din Profil.</p>;
+  if (status === "sent") return <p className="card opinion" role="status">Mulțumim! Am primit părerea ta.</p>;
+  if (status === "local") return <p className="card opinion" role="status">Mulțumim! Părerea ta este salvată doar pe acest dispozitiv{isConfigured ? ", pentru că nu am putut-o trimite" : ""}. O poți descărca din Profil.</p>;
   return (
-    <form className="card stack" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
-      <h2>Ajută-ne să îmbunătățim Native</h2>
+    <form className="card stack opinion" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
+      <h2>Cum ți s-a părut lecția?</h2>
       <Scale legend="Cât de mult te-ar ajuta într-o situație reală?" low="deloc" high="foarte mult" value={useful} onChange={setUseful} />
-      <fieldset>
-        <legend>Ai plăti 4,99 € pe lună pentru mai multe lecții ca aceasta?</legend>
-        <div className="chips">{payOptions.map((option) => <button key={option} type="button" className="chip" aria-pressed={pay === option} onClick={() => setPay(option)}>{option}</button>)}</div>
-      </fieldset>
-      <label>Ce ți-a lipsit? (opțional)
-        <textarea rows={3} maxLength={600} value={comment} onChange={(event) => setComment(event.target.value)} />
+      <label>Ce ai vrea să ne transmiți?
+        <textarea rows={3} maxLength={600} placeholder="Ce ți-a plăcut, ce te-a încurcat, ce lipsește…" value={comment} onChange={(event) => setComment(event.target.value)} />
       </label>
-      {isConfigured && <p className="note">La trimitere primim aceste răspunsuri, lecția și cele două note de încredere, fără numele tău.</p>}
-      <button type="submit" className="secondary" disabled={!useful || !pay || status === "sending"}>{status === "sending" ? "Se trimite…" : "Trimite părerea"}</button>
+      {askPay && (
+        <fieldset>
+          <legend>Ai plăti 4,99 € pe lună pentru mai multe lecții ca aceasta?</legend>
+          <div className="chips">{payOptions.map((option) => <button key={option} type="button" className="chip" aria-pressed={pay === option} onClick={() => setPay(pay === option ? "" : option)}>{option}</button>)}</div>
+        </fieldset>
+      )}
+      <button type="submit" className="primary" disabled={!(useful || pay || message) || status === "sending"}>{status === "sending" ? "Se trimite…" : "Trimite părerea"}</button>
+      <p className="note">Răspunzi doar la ce vrei.{isConfigured && " Primim părerea, lecția și notele de încredere, fără numele tău."}</p>
     </form>
   );
 }
