@@ -7,6 +7,9 @@ export function Scene({ kind, speaking }: { kind: Lesson["scene"]; speaking?: "a
       {kind === "cafe" && <Cafe />}
       {kind === "street" && <Street />}
       {kind === "office" && <Office />}
+      {kind === "hotel" && <Hotel />}
+      {kind === "shop" && <Shop />}
+      {kind === "station" && <Station />}
       <g className={`figure customer ${speaking === "a" ? "talking" : ""}`}>
         <path d="M205 225L202 286H218M231 225L238 286H253" fill="none" stroke="#393939" strokeWidth="13" strokeLinecap="round" />
         <path d="M218 167C192 171 190 190 194 228H244L244 184Z" fill="#fff" stroke="#333" strokeWidth="3" />
@@ -29,6 +32,7 @@ export function Scene({ kind, speaking }: { kind: Lesson["scene"]; speaking?: "a
         <path className="barista-arm" d="M414 188Q387 209 355 207" fill="none" stroke="#eee" strokeWidth="13" strokeLinecap="round" />
       </g>
       {kind === "cafe" && <CafeFront />}
+      {(kind === "hotel" || kind === "shop" || kind === "station") && <Counter />}
       {kind === "office" && <><rect x="262" y="222" width="110" height="10" rx="3" fill="#333" /><path d="M278 232V286M356 232V286" stroke="#333" strokeWidth="5" /><path d="M296 221H340L346 196H302Z" fill="#777" stroke="#333" strokeWidth="2" /></>}
     </svg>
   );
@@ -56,12 +60,16 @@ const Cafe = () => (
       <path d="M67 232V185M65 214C38 211 36 192 44 185C59 185 68 198 65 214M68 208C88 206 99 191 91 179C75 184 67 193 68 208" fill="#777" stroke="#555" strokeWidth="2" /></>
 );
 
-const CafeFront = () => (
-  <><g className="service-counter">
+const Counter = () => (
+  <g className="service-counter">
         <rect x="300" y="220" width="340" height="75" rx="2" fill="#c5c5c5" stroke="#333" strokeWidth="3" />
         <path d="M390 230V285M480 230V285M570 230V285" stroke="#aaa" strokeWidth="2" />
         <rect x="288" y="209" width="352" height="14" rx="4" fill="#333" />
       </g>
+);
+
+const CafeFront = () => (
+  <><Counter />
       <g className="counter-coffee">
         <ellipse cx="333" cy="207" rx="25" ry="4" fill="#eee" />
         <path d="M318 185H346L342 203Q332 211 322 203Z" fill="#fff" stroke="#444" strokeWidth="2" />
@@ -100,5 +108,46 @@ const Office = () => (
     <path d="M490 134H600M490 200H600" stroke="#333" strokeWidth="3" />
     <path d="M504 130V88M516 130V94M528 130V84M560 196V150M572 196V158M584 196V146M506 196V160M520 262V218M534 262V224" stroke="#777" strokeWidth="8" />
     <path d="M0 266H640V320H0Z" fill="#e6e6e6" />
+  </>
+);
+
+const Room = () => <><rect width="640" height="320" fill="#f5f5f5" /><path d="M0 266H640V320H0Z" fill="#e6e6e6" /></>;
+
+const Hotel = () => (
+  <>
+    <Room />
+    <rect x="42" y="62" width="104" height="204" fill="#dedede" stroke="#333" strokeWidth="3" />
+    <path d="M94 62V266" stroke="#333" strokeWidth="3" />
+    <path d="M84 158V176M104 158V176" stroke="#333" strokeWidth="4" strokeLinecap="round" />
+    <path d="M80 38H108L94 24Z" fill="#333" />
+    <rect x="456" y="40" width="152" height="34" rx="4" fill="#282828" />
+    <text x="532" y="64" textAnchor="middle" fill="#fff" fontSize="20" fontFamily="inherit">HOTEL</text>
+    <rect x="456" y="88" width="152" height="104" fill="#dedede" stroke="#333" strokeWidth="3" />
+    <path d="M456 140H608M494 88V192M532 88V192M570 88V192" stroke="#333" strokeWidth="2" />
+    <path d="M475 100V122M551 100V122M589 152V174M513 152V174" stroke="#555" strokeWidth="6" strokeLinecap="round" />
+    <path d="M322 209C322 190 350 190 350 209Z" fill="#777" stroke="#333" strokeWidth="2" /><path d="M336 194V189" stroke="#333" strokeWidth="4" />
+  </>
+);
+
+const Shop = () => (
+  <>
+    <Room />
+    <path d="M36 82H166M46 82V266M156 82V266" fill="none" stroke="#333" strokeWidth="4" />
+    <path d="M60 98L74 90L88 98V168H60ZM94 98L108 90L122 98V180H94ZM128 98L140 90L152 98V160H128Z" fill="#fff" stroke="#333" strokeWidth="2.5" />
+    <path d="M94 98L108 90L122 98V180H94Z" fill="#777" stroke="#333" strokeWidth="2.5" />
+    <path d="M456 96H612M456 156H612" stroke="#333" strokeWidth="5" />
+    <path d="M470 94V74H510V94ZM526 94V82H566V94ZM582 94V68H604V94ZM474 154V136H514V154ZM534 154V126H556V154ZM570 154V140H604V154Z" fill="#c5c5c5" stroke="#333" strokeWidth="2" />
+  </>
+);
+
+const Station = () => (
+  <>
+    <Room />
+    <circle cx="94" cy="102" r="42" fill="#fff" stroke="#252525" strokeWidth="4" />
+    <path d="M94 76V102L114 112" fill="none" stroke="#252525" strokeWidth="4" strokeLinecap="round" />
+    <path d="M40 232H150M50 232V266M140 232V266M40 204H150" stroke="#555" strokeWidth="7" />
+    <rect x="452" y="46" width="160" height="112" rx="4" fill="#282828" />
+    <path d="M468 70H500M468 92H500M468 114H500M468 136H500M514 70H570M514 92H556M514 114H574M514 136H550" stroke="#fff" strokeWidth="5" />
+    <path d="M588 70H598M588 92H598M588 114H598M588 136H598" stroke="#999" strokeWidth="5" />
   </>
 );

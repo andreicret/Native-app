@@ -1,6 +1,6 @@
-export type LangCode = "en" | "de" | "fr";
+export type LangCode = "en" | "de" | "fr" | "it";
 export type Level = "A1" | "A2" | "B1";
-export type Topic = "Mâncare și băutură" | "Călătorii" | "Muncă";
+export type Topic = "Mâncare și băutură" | "Călătorii" | "Muncă" | "Cumpărături" | "Viața de zi cu zi";
 export type Skill = "Vocabular" | "Gramatică" | "Propoziții" | "Vorbire";
 
 /** a = cursantul (rolul pe care îl vei juca), b = interlocutorul */
@@ -41,7 +41,7 @@ export interface Lesson {
   topic: Topic;
   title: string;
   summary: string;
-  scene: "cafe" | "street" | "office";
+  scene: "cafe" | "street" | "office" | "hotel" | "shop" | "station";
   canDo: string;
   parts: Part[];
   exercises: Exercise[];

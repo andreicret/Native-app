@@ -150,4 +150,103 @@ export const en: Lesson[] = [
     },
     words: [{ word: "to gain experience", ro: "a câștiga experiență" }, { word: "challenge", ro: "provocare" }, { word: "deadline", ro: "termen-limită" }, { word: "to apply for", ro: "a aplica la" }],
   },
+  {
+    id: "en-hotel", lang: "en", level: "A2", topic: "Călătorii", scene: "hotel",
+    title: "La hotel", summary: "Te cazezi și întrebi de micul dejun și de internet.",
+    canDo: "să te cazezi la hotel în engleză",
+    parts: [
+      {
+        title: "Rezervarea",
+        lines: [
+          { who: "b", text: "Good evening! Welcome to the Park Hotel. Do you have a reservation?", ro: "Bună seara! Bun venit la Park Hotel. Aveți o rezervare?" },
+          { who: "a", text: "Yes, I've booked a double room for two nights.", ro: "Da, am rezervat o cameră dublă pentru două nopți." },
+          { who: "b", text: "Thank you. Could I see your passport, please?", ro: "Mulțumesc. Aș putea să vă văd pașaportul, vă rog?" },
+          { who: "a", text: "Sure, here you are.", ro: "Sigur, poftiți." },
+        ],
+        quiz: { question: "Pentru câte nopți este rezervarea?", options: ["Două nopți", "O noapte", "Trei nopți"], answer: "Două nopți" },
+      },
+      {
+        title: "Camera",
+        lines: [
+          { who: "b", text: "Your room is on the third floor. Here's your key card.", ro: "Camera dumneavoastră este la etajul trei. Poftiți cardul de acces." },
+          { who: "a", text: "Thanks. What time is breakfast?", ro: "Mulțumesc. La ce oră este micul dejun?" },
+          { who: "b", text: "Breakfast is served from seven to ten.", ro: "Micul dejun se servește de la șapte la zece." },
+          { who: "a", text: "Great. And is the Wi-Fi included?", ro: "Grozav. Și Wi-Fi-ul este inclus?" },
+          { who: "b", text: "Yes, it is. The password is on your key card.", ro: "Da. Parola este pe cardul de acces." },
+        ],
+        quiz: { question: "Unde găsești parola de Wi-Fi?", options: ["Pe cardul de acces", "La recepție", "Pe ușa camerei"], answer: "Pe cardul de acces" },
+      },
+    ],
+    exercises: [
+      { type: "choice", skill: "Vocabular", sentence: "I've ___ a double room for two nights.", ro: "Am rezervat o cameră dublă pentru două nopți.", options: ["booked", "bought", "borrowed", "lent", "ordered"], answer: "booked", explain: "O cameră se rezervă: „book a room”. „Order” este pentru mâncare sau produse.", context: [0, 1] },
+      { type: "choice", skill: "Gramatică", sentence: "Your room is ___ the third floor.", ro: "Camera dumneavoastră este la etajul trei.", options: ["on", "in", "at", "to", "by"], answer: "on", explain: "Pentru etaje folosești „on”: „on the third floor”.", context: [1, 0] },
+      { type: "verb", skill: "Gramatică", sentence: "Breakfast is ___ from seven to ten.", verb: "serve", ro: "Micul dejun se servește de la șapte la zece.", answers: ["served"], explain: "Diateza pasivă: „is” + participiu, serve → served.", context: [1, 2] },
+      { type: "order", skill: "Propoziții", tokens: ["Could I", "see", "your", "passport", "please"], ro: "Aș putea să vă văd pașaportul, vă rog?", answers: ["Could I see your passport please", "Could I please see your passport"], explain: "După „could I” verbul rămâne la forma de bază.", context: [0, 2] },
+    ],
+    speaking: {
+      partner: "Recepționer", task: "Spune că ai o rezervare, pentru câte nopți, și întreabă de micul dejun sau de internet.",
+      turns: [
+        { says: "Good evening! How can I help you?", ro: "Bună seara! Cu ce vă pot ajuta?", needs: [{ label: "că ai o rezervare", any: ["reservation", "booked", "booking", "reserved"] }], hint: "„I have a…” sau „I've booked…”", model: "Good evening. I have a reservation for a double room.", modelRo: "Bună seara. Am o rezervare pentru o cameră dublă." },
+        { says: "Of course. How many nights are you staying?", ro: "Desigur. Câte nopți stați?", needs: [{ label: "numărul de nopți", any: ["night", "nights", "one", "two", "three", "four", "five", "six", "week", "1", "2", "3", "4", "5", "6", "7"] }], hint: "Folosește „for” și numărul de nopți.", model: "For two nights, please.", modelRo: "Două nopți, vă rog." },
+        { says: "Thank you. Here's your key card, your room is on the third floor. Do you have any questions?", ro: "Mulțumesc. Poftiți cardul, camera este la etajul trei. Aveți întrebări?", needs: [{ label: "întrebarea despre micul dejun sau internet", any: ["breakfast", "wi-fi", "wifi", "internet", "password"] }], hint: "„What time is…?” sau „Is the Wi-Fi…?”", model: "Yes. What time is breakfast?", modelRo: "Da. La ce oră este micul dejun?" },
+        { says: "Breakfast is from seven to ten, and the Wi-Fi password is on your card. Anything else?", ro: "Micul dejun este de la șapte la zece, iar parola de Wi-Fi este pe card. Altceva?", needs: [{ label: "un răspuns politicos de încheiere", any: ["no", "thank", "thanks", "that's all", "great", "perfect"] }], hint: "Spune că este tot și mulțumește.", model: "No, that's all. Thank you!", modelRo: "Nu, asta e tot. Mulțumesc!" },
+      ],
+      closing: "You're welcome. Enjoy your stay!", closingRo: "Cu plăcere. Ședere plăcută!",
+      slips: [
+        { find: /\bi have reservation\b/, better: "I have a reservation", why: "Substantivul are nevoie de articol." },
+        { find: /\b(two|three|four|five|2|3|4|5) night\b/, better: "two nights", why: "La plural se adaugă -s." },
+        { find: /\b(at )?what hour\b/, better: "What time…?", why: "Pentru oră se întreabă „what time”." },
+      ],
+    },
+    words: [{ word: "reservation", ro: "rezervare" }, { word: "key card", ro: "card de acces" }, { word: "double room", ro: "cameră dublă" }, { word: "included", ro: "inclus" }],
+  },
+  {
+    id: "en-meeting", lang: "en", level: "B1", topic: "Muncă", scene: "office",
+    title: "Ședința de echipă", summary: "Spui cum merge sarcina ta, ce te blochează și când termini.",
+    canDo: "să vorbești despre progresul tău la o ședință în engleză",
+    parts: [
+      {
+        title: "Stadiul",
+        lines: [
+          { who: "b", text: "Good morning, everyone. How is your task going?", ro: "Bună dimineața tuturor. Cum merge sarcina ta?" },
+          { who: "a", text: "I've finished the login page, but I'm still working on the payment form.", ro: "Am terminat pagina de autentificare, dar încă lucrez la formularul de plată." },
+          { who: "b", text: "Is anything blocking you?", ro: "Te blochează ceva?" },
+          { who: "a", text: "Yes, I'm waiting for the design team to send me the icons.", ro: "Da, aștept ca echipa de design să-mi trimită pictogramele." },
+        ],
+        quiz: { question: "Ce lipsește ca să continue lucrul?", options: ["Pictogramele de la design", "Acordul clientului", "Accesul la server"], answer: "Pictogramele de la design" },
+      },
+      {
+        title: "Termenul",
+        lines: [
+          { who: "b", text: "When do you think it'll be ready?", ro: "Când crezi că va fi gata?" },
+          { who: "a", text: "If I get the icons today, I can finish it by Thursday.", ro: "Dacă primesc pictogramele azi, îl pot termina până joi." },
+          { who: "b", text: "Sounds good. Could you let me know if anything changes?", ro: "Sună bine. Ai putea să-mi spui dacă se schimbă ceva?" },
+          { who: "a", text: "Sure. I'll send you an update tomorrow morning.", ro: "Sigur. Îți trimit noutăți mâine dimineață." },
+        ],
+        quiz: { question: "Până când poate fi gata formularul?", options: ["Până joi", "Până mâine", "Până luni"], answer: "Până joi" },
+      },
+    ],
+    exercises: [
+      { type: "choice", skill: "Vocabular", sentence: "I'll send you an ___ tomorrow morning.", ro: "Îți trimit noutăți mâine dimineață.", options: ["update", "upgrade", "advice", "income", "outfit"], answer: "update", explain: "„Update” aduce noutăți. „Upgrade” înseamnă trecerea la o versiune mai bună.", context: [1, 3] },
+      { type: "choice", skill: "Gramatică", sentence: "I can finish it ___ Thursday.", ro: "Îl pot termina până joi.", options: ["by", "until", "since", "during", "from"], answer: "by", explain: "„By” arată termenul-limită. „Until” arată cât durează o acțiune.", context: [1, 1] },
+      { type: "verb", skill: "Gramatică", sentence: "The design team has ___ me the icons.", verb: "send", ro: "Echipa de design mi-a trimis pictogramele.", answers: ["sent"], explain: "După „has” folosești participiul: send → sent.", context: [0, 3] },
+      { type: "order", skill: "Propoziții", tokens: ["Could you", "let me know", "if", "anything", "changes"], ro: "Ai putea să-mi spui dacă se schimbă ceva?", answers: ["Could you let me know if anything changes"], explain: "„Anything” se comportă ca un singular: „changes”.", context: [1, 2] },
+    ],
+    speaking: {
+      partner: "Coordonator", task: "Spune în ce stadiu ești, ce te ține pe loc și când termini.",
+      turns: [
+        { says: "Good morning! How is your task going?", ro: "Bună dimineața! Cum merge sarcina ta?", needs: [{ label: "stadiul în care ești", any: ["finished", "done", "working", "almost", "started", "completed", "going", "ready", "nearly", "still"] }], hint: "„I've finished…, but I'm still working on…”", model: "I've finished the login page, but I'm still working on the form.", modelRo: "Am terminat pagina de autentificare, dar încă lucrez la formular." },
+        { says: "I see. Is anything blocking you?", ro: "Înțeleg. Te blochează ceva?", needs: [{ label: "ce te ține pe loc sau că nu ai probleme", any: ["waiting", "need", "problem*", "no", "nothing", "blocked", "stuck", "issue*", "help"] }], hint: "„I'm waiting for…” sau „No, nothing is blocking me”.", model: "Yes, I'm waiting for the icons from the design team.", modelRo: "Da, aștept pictogramele de la echipa de design." },
+        { says: "Thanks for telling me. When will it be ready?", ro: "Mulțumesc că mi-ai spus. Când va fi gata?", needs: [{ label: "un termen", any: ["by", "today", "tomorrow", "tonight", "monday", "tuesday", "wednesday", "thursday", "friday", "week", "weeks", "day", "days", "hours", "month"] }], hint: "Folosește „by” și ziua.", model: "I can finish it by Thursday.", modelRo: "Îl pot termina până joi." },
+        { says: "Great. Could you keep me updated?", ro: "Grozav. Mă poți ține la curent?", needs: [{ label: "că ești de acord", any: ["sure", "of course", "yes", "will", "i'll", "certainly", "no problem", "absolutely"] }], hint: "Acceptă și spune când trimiți noutăți: „I'll…”", model: "Sure, I'll send you an update tomorrow.", modelRo: "Sigur, îți trimit noutăți mâine." },
+      ],
+      closing: "Perfect. Thanks, and have a productive day!", closingRo: "Perfect. Mulțumesc și spor la treabă!",
+      slips: [
+        { find: /\buntil (monday|tuesday|wednesday|thursday|friday|tomorrow)\b/, better: "by Thursday", why: "Termenul-limită se exprimă cu „by”." },
+        { find: /\bworking at the\b/, better: "working on the…", why: "Lucrezi „on” o sarcină și „at” o companie." },
+        { find: /\bi wait for\b/, better: "I'm waiting for…", why: "Acțiunea are loc acum, deci folosești forma continuă." },
+      ],
+    },
+    words: [{ word: "update", ro: "noutăți, actualizare" }, { word: "to let someone know", ro: "a anunța pe cineva" }, { word: "by Thursday", ro: "până joi" }, { word: "still working on", ro: "încă lucrez la" }],
+  },
 ];

@@ -1,12 +1,14 @@
 import { de } from "./de";
 import { en } from "./en";
 import { fr } from "./fr";
+import { it } from "./it";
 import type { LangCode, Lesson, Level } from "./types";
 
 export const languages: { code: LangCode; name: string; speech: string }[] = [
   { code: "en", name: "Engleză", speech: "en-GB" },
   { code: "de", name: "Germană", speech: "de-DE" },
   { code: "fr", name: "Franceză", speech: "fr-FR" },
+  { code: "it", name: "Italiană", speech: "it-IT" },
 ];
 export const language = (code: LangCode) => languages.find((item) => item.code === code)!;
 
@@ -16,5 +18,5 @@ export const levels: { code: Level; canDo: string }[] = [
   { code: "B1", canDo: "Înțeleg cam tot, dar mă blochez când trebuie să vorbesc." },
 ];
 
-export const lessons: Lesson[] = [...en, ...de, ...fr];
+export const lessons: Lesson[] = [...en, ...de, ...fr, ...it];
 export const findLesson = (id: string) => lessons.find((lesson) => lesson.id === id);
