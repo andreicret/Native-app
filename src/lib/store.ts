@@ -15,7 +15,7 @@ export interface HistoryEntry {
   bySkill: Partial<Record<Skill, [number, number]>>;
   before: number; after: number; helps: number; startDelay: number;
 }
-export interface Feedback { at: string; lessonId: string; useful: number; pay: string; comment: string; sent: boolean }
+export interface Feedback { at: string; lessonId: string; useful: number; comment: string; sent: boolean }
 export interface State {
   name: string;
   lang?: LangCode;

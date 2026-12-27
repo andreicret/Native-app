@@ -4,8 +4,6 @@ import { getState, update, type HistoryEntry, type Result } from "../lib/store";
 import { isConfigured, sendFeedback } from "../lib/track";
 import { Scale, Title } from "./ui";
 
-const payOptions = ["Da", "Poate, dacă ar avea mai multe lecții", "Nu"];
-
 export function Report({ lesson, entry, results }: { lesson: Lesson; entry: HistoryEntry; results: Result[] }) {
   const review = results.filter((result) => !result.ok);
   const spoken = results.filter((result) => result.skill === "Vorbire");
@@ -52,20 +50,17 @@ export function Report({ lesson, entry, results }: { lesson: Lesson; entry: Hist
 
 function FeedbackForm({ lesson, entry }: { lesson: Lesson; entry: HistoryEntry }) {
   const [useful, setUseful] = useState(0);
-  const [pay, setPay] = useState("");
   const [comment, setComment] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "local">("idle");
-  // Întrebarea despre preț se pune o singură dată, nu după fiecare lecție.
-  const [askPay] = useState(() => !getState().feedback.some((item) => item.pay));
   const message = comment.trim();
 
   const submit = async () => {
     setStatus("sending");
     const sent = await sendFeedback({
-      useful: useful || undefined, pay: pay || undefined, comment: message || undefined,
+      useful: useful || undefined, comment: message || undefined,
       lesson_id: lesson.id, confidence_before: entry.before, confidence_after: entry.after,
     });
-    update({ feedback: [...getState().feedback, { at: new Date().toISOString(), lessonId: lesson.id, useful, pay, comment: message, sent }] });
+    update({ feedback: [...getState().feedback, { at: new Date().toISOString(), lessonId: lesson.id, useful, comment: message, sent }] });
     setStatus(sent ? "sent" : "local");
   };
 
@@ -78,13 +73,7 @@ function FeedbackForm({ lesson, entry }: { lesson: Lesson; entry: HistoryEntry }
       <label>Ce ai vrea să ne transmiți?
         <textarea rows={3} maxLength={600} placeholder="Ce ți-a plăcut, ce te-a încurcat, ce lipsește…" value={comment} onChange={(event) => setComment(event.target.value)} />
       </label>
-      {askPay && (
-        <fieldset>
-          <legend>Ai plăti 4,99 € pe lună pentru mai multe lecții ca aceasta?</legend>
-          <div className="chips">{payOptions.map((option) => <button key={option} type="button" className="chip" aria-pressed={pay === option} onClick={() => setPay(pay === option ? "" : option)}>{option}</button>)}</div>
-        </fieldset>
-      )}
-      <button type="submit" className="primary" disabled={!(useful || pay || message) || status === "sending"}>{status === "sending" ? "Se trimite…" : "Trimite părerea"}</button>
+      <button type="submit" className="primary" disabled={!(useful || message) || status === "sending"}>{status === "sending" ? "Se trimite…" : "Trimite părerea"}</button>
       <p className="note">Răspunzi doar la ce vrei.{isConfigured && " Primim părerea, lecția și notele de încredere, fără numele tău."}</p>
     </form>
   );
